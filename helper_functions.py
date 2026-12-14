@@ -13,7 +13,7 @@ gold = "#967D4A"
 def ordinaltg(n):
   return str(n) + {1: 'st', 2: 'nd', 3: 'rd'}.get(4 if 10 <= n % 100 < 20 else n % 10, "th")
 def rank_district_df(district):
-    district_df = df[df["District"] == district].drop(columns=["District", "REPRESENTATIVE", "PARTY"]).T
+    district_df = df[df["District"] == district].drop(columns=["District", "Representative", "Party"]).T
     district_df.columns = ["Value"]
     district_df["Variable"] = district_df.index
     ranks = []
@@ -77,5 +77,5 @@ def plot_district(district, variable):
     return st.plotly_chart(fig)
 
 def ranked_by_variable(variable):
-    ranked_df = df[["District", "REPRESENTATIVE", "PARTY", variable]].sort_values(by=variable, ascending=False).reset_index(drop=True) # Create a new DataFrame that ranks each district based on the variable
+    ranked_df = df[["District", "Representative", "Party", variable]].sort_values(by=variable, ascending=False).reset_index(drop=True) # Create a new DataFrame that ranks each district based on the variable
     return ranked_df
