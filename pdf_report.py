@@ -97,8 +97,9 @@ def build_district_pdf(district, variables=()):
     pdf.add_page()
 
     # Header
-    pdf.image(LOGO, x=15, y=12, w=55)
-    pdf.set_y(32)
+    logo_w = 100  # mm; logo is 1200x320 px, so ~26.7 mm tall
+    pdf.image(LOGO, x=(pdf.w - logo_w) / 2, y=12, w=logo_w)
+    pdf.set_y(12 + logo_w * 320 / 1200 + 5)
     pdf.set_text_color(*_hex_to_rgb(hunter))
     pdf.set_font("Helvetica", "B", 18)
     pdf.cell(0, 9, _latin1(f"{district} Congressional District Tax Report"), new_x="LMARGIN", new_y="NEXT")
